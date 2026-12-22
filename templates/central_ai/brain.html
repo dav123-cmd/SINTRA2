@@ -1,0 +1,108 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SINTRA - Central AI</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="{% static 'terminal/terminal.css' %}">
+</head>
+<body>
+<header class="statusbar">
+  <div class="brand"><i class="fa-solid fa-brain"></i> SINTRA</div>
+  <a class="pill info" href="/">Terminal</a>
+  <a class="pill info" href="/truth/">Prediction vs truth</a>
+<a class="pill info" href="/performance/">Performance</a>
+    <a class="pill info" href="/health/">System health</a>
+  <span id="mode-pill" class="pill warn">Mode: loading</span>
+  <span id="broker-pill" class="pill warn">Broker: loading</span>
+  <span id="md-pill" class="pill warn">Market data: loading</span>
+  <span id="session-pill" class="pill info"></span>
+  <span class="spacer"></span>
+  <button id="estop" class="estop" disabled>
+    <i class="fa-solid fa-power-off"></i> <span id="estop-label">Emergency stop</span>
+  </button>
+</header>
+<div class="metrics" id="metrics"></div>
+<main class="brain-layout">
+  <div class="brain-col">
+    <section class="panel">
+      <div class="panel-head"><strong>Central AI</strong><span id="ai-pill" class="pill warn">loading</span></div>
+      <svg id="brain" class="brain" viewBox="0 0 760 520" role="img" aria-label="Central AI and engine map"></svg>
+      <div class="note">Cyan ring: ran in the last 3 minutes. Blue: ran earlier. Yellow: no activity recorded. Red: last run failed. Dashed grey: not built yet. A dot travels to the centre only when a new stored engine event arrives. Tap a node's label area for details via hover text.</div>
+    </section>
+    <section class="panel">
+      <div class="panel-head">
+        <strong>Decision history</strong>
+        <select id="dec-filter">
+          <option value="">All</option><option>BUY</option><option>SELL</option>
+          <option>HOLD</option><option>NO_TRADE</option>
+        </select>
+      </div>
+      <div style="overflow-x:auto"><table class="tbl" id="dec-table"></table></div>
+      <div class="note">Select a row to see its full evidence.</div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><strong>Decision detail</strong></div>
+      <div id="decision-detail" class="detail"><div class="note">No decision selected.</div></div>
+    </section>
+  </div>
+  <div class="brain-col">
+    <section class="panel">
+      <div class="panel-head"><strong>AI states</strong></div>
+      <div class="note" id="ai-detail"></div>
+      <ul id="state-list" class="list"></ul>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><strong>State transitions</strong></div>
+      <ul id="trans-list" class="list"></ul>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><strong>Engine activity</strong></div>
+      <ul id="act-list" class="list"></ul>
+      <div class="note" id="act-note"></div>
+    </section>
+
+
+    <section class="panel">
+      <div class="panel-head"><strong>Execution</strong><span id="exec-pill" class="pill warn">loading</span></div>
+      <ul id="exec-list" class="list"></ul>
+      <div class="note" id="exec-note"></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><strong>Pending owner approvals</strong></div>
+      <div id="approvals" class="detail"></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><strong>Trade tape</strong></div>
+      <ul id="tape-list" class="list"></ul>
+    </section>
+
+
+
+    <section class="panel">
+      <div class="panel-head"><strong>Risk monitor</strong><span class="pill info">PAPER</span></div>
+      <ul id="risk-list" class="list"></ul>
+      <div class="note" id="risk-note"></div>
+    </section>
+
+     
+    <section class="panel">
+      <div class="panel-head"><strong>Alerts</strong></div>
+      <ul id="alerts-list" class="list"></ul>
+    </section>
+    
+    <section class="panel">
+      <div class="panel-head"><strong>More</strong></div>
+      <ul class="list">
+        <li><span>Performance intelligence</span><a class="pill info" href="/performance/">Open</a></li>
+        <li><span>AI conversational interface</span><em class="muted">Not built yet</em></li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+<script src="{% static 'central_ai/brain.js' %}"></script>
+</body>
+</html>

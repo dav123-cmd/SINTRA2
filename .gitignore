@@ -1,0 +1,7 @@
+.env
+venv/
+datasets/
+models_store/
+backups/ 
+archives/ 
+logs/

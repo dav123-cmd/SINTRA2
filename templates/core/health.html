@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SINTRA - System health</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="{% static 'terminal/terminal.css' %}">
+</head>
+<body>
+<header class="statusbar">
+  <div class="brand"><i class="fa-solid fa-brain"></i> SINTRA</div>
+  <a class="pill info" href="/">Terminal</a>
+  <a class="pill info" href="/brain/">Central AI</a>
+  <a class="pill info" href="/performance/">Performance</a>
+  <span id="overall" class="pill warn">checking</span>
+</header>
+<main class="truth" id="health"><div class="note">Loading...</div></main>
+<script src="{% static 'core/health.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SINTRA Terminal</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="{% static 'terminal/terminal.css' %}">
+</head>
+<body data-symbol="{{ symbol }}">
+<header class="statusbar">
+  <div class="brand"><i class="fa-solid fa-brain"></i> SINTRA</div>
+  <span id="mode-pill" class="pill warn">Mode: loading</span>
+  <span id="ws-pill" class="pill warn">Socket: connecting</span>
+  <span id="feed-pill" class="pill warn">Feed: no ticks yet</span>
+  <span id="session-pill" class="pill info"></span>
+   <a class="pill info" href="/brain/">Central AI</a>
+  <a class="pill info" href="/truth/">Prediction vs truth</a>
+  <a class="pill info" href="/performance/">Performance</a>
+    <a class="pill info" href="/health/">System health</a>
+  <span class="spacer"></span>
+  <button id="estop" class="estop" disabled>
+    <i class="fa-solid fa-power-off"></i> <span id="estop-label">Emergency stop</span>
+  </button>
+</header>
+<main class="layout">
+  <section class="panel chart-panel">
+    <div class="panel-head">
+      <strong>EUR/USD</strong>
+      <div class="quote">
+        Bid <span id="bid">-</span> Ask <span id="ask">-</span>
+        Spread <span id="spread">-</span>
+      </div>
+      <div class="tfs" id="tfs">
+        <button data-tf="M1">M1</button><button data-tf="M5">M5</button>
+        <button data-tf="M15" class="active">M15</button><button data-tf="M30">M30</button>
+        <button data-tf="H1">H1</button><button data-tf="H4">H4</button>
+        <button data-tf="D1">D1</button><button data-tf="W1">W1</button>
+      </div>
+    </div>
+
+    <div class="toggles">
+      <label><input type="checkbox" id="ov-ema" checked> EMA 20/50</label>
+      <label><input type="checkbox" id="ov-bb"> Bollinger</label>
+      <label><input type="checkbox" id="ov-sr" checked> Support/resistance</label>
+      <label><input type="checkbox" id="ov-fc" checked> Forecast</label>
+    </div>
+
+    <div id="chart"></div>
+    <div class="note" id="chart-note"></div>
+    <div class="note" id="fc-note"></div>
+  </section>
+  <aside class="side">
+
+
+       <section class="panel">
+      <div class="panel-head"><strong>Central AI</strong><span id="ai-pill" class="pill warn">loading</span></div>
+      <div class="note" id="ai-detail"></div>
+      <ul id="ai-list" class="list"></ul>
+      <div class="note" id="ai-note"></div>
+    </section>  
+
+       
+    <section class="panel">
+      <div class="panel-head">
+        <strong>Paper order ticket</strong>
+        <span class="pill info">PAPER</span>
+      </div>
+      <div class="ticket">
+        <label>Lots <input id="t-vol" type="number" step="0.01" min="0.01" max="1" value="0.10"></label>
+        <label>Stop-loss <input id="t-sl" type="number" step="0.00001" placeholder="optional"></label>
+        <label>Take-profit <input id="t-tp" type="number" step="0.00001" placeholder="optional"></label>
+        <div class="ticket-btns">
+          <button id="btn-buy" class="buy"><i class="fa-solid fa-arrow-trend-up"></i> Buy</button>
+          <button id="btn-sell" class="sell"><i class="fa-solid fa-arrow-trend-down"></i> Sell</button>
+        </div>
+        <div id="ticket-msg" class="note"></div>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><strong>Open paper positions</strong></div>
+      <ul id="open-positions" class="list"></ul>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><strong>Recent closed</strong></div>
+      <ul id="closed-positions" class="list"></ul>
+    </section>
+
+
+    <section class="panel">
+      <div class="panel-head"><strong>Technical analysis</strong><span class="muted" id="ta-tf"></span></div>
+      <ul id="ta-list" class="list"></ul>
+      <div class="note" id="ta-note"></div>
+    </section>
+  
+
+
+        <section class="panel">
+      <div class="panel-head"><strong>Multi-timeframe</strong><span class="muted" id="mtf-align"></span></div>
+      <ul id="mtf-list" class="list"></ul>
+      <div class="note" id="mtf-note"></div>
+    </section>
+        
+    <section class="panel">
+      <div class="panel-head"><strong>Economic risk</strong><span id="eco-pill" class="pill warn">loading</span></div>
+      <ul id="eco-list" class="list"></ul>
+      <div class="note" id="eco-note"></div>
+    </section>
+
+   
+    <section class="panel">
+      <div class="panel-head">
+        <strong>Market scanner</strong><span class="muted" id="scan-market"></span>
+        <label class="muted"><input type="checkbox" id="scan-only"> candidates only</label>
+      </div>
+      <ul id="scan-list" class="list"></ul>
+      <div class="note" id="scan-note"></div>
+    </section>
+
+
+    <section class="panel">
+      <div class="panel-head"><strong>Service status</strong></div>
+      <ul id="services" class="list"></ul>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><strong>Modules</strong></div>
+      <ul class="list">
+        
+        <li><span>Market scanner</span><em class="muted">Pending (Phase 2)</em></li>
+        <li><span>Prediction engine</span><em class="muted">Pending (Phase 3)</em></li>
+        <li><span>Risk engine</span><em class="muted">Pending (Phase 5)</em></li>
+        
+      </ul>
+    </section>
+  </aside>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightweight-charts/4.1.3/lightweight-charts.standalone.production.js"></script>
+<script src="{% static 'terminal/terminal.js' %}"></script>
+</body>
+</html>
