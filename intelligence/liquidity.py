@@ -148,9 +148,9 @@ def order_blocks(df, disp, max_back=5, limit=4):
             wants_bearish = d["direction"] == "up"
             if (wants_bearish and c[k] < o[k]) or (not wants_bearish and c[k] > o[k]):
                 low, high = float(l[k]), float(h[k])
-                later_l, later_h = l[i + 1:], h[i + 1:]
-                mitigated = (len(later_l) > 0 and (
-                    later_l.min() <= high if wants_bearish else later_h.max() >= low))
+                later_l, later_h = l[i + 1:], h[i:]
+                mitigated = (len(later_l) > 0 and later_l.min() <= high) if wants_bearish \
+                    else (len(later_h) > 0 and later_h.max() >= low)
                 if not mitigated:
                     out.append({
                         "kind": "bullish" if wants_bearish else "bearish",

@@ -26,7 +26,7 @@ from .models import Forecast, ForecastResult
 from .registry import RegistryError, load_version
 
 MAX_EXTRA_STEPS = 2     # same gap tolerance as the training labels
-MAX_STALE_STEPS = 2
+MAX_STALE_STEPS = 5
 LOOKBACK = 50
 MIN_CANDLES = 120
 
@@ -108,7 +108,8 @@ def evaluate_pending(now_epoch=None):
     for f in Forecast.objects.filter(result__isnull=True).order_by("base_time"):
         step = STEP[f.timeframe]
         nxt = list(Candle.objects.filter(
-            symbol=f.symbol, timeframe=f.timeframe, open_time__gt=f.base_time)
+            symbol=f.symbol, timeframe=f.timeframe,
+            open_time__gt=f.base_time, open_time__lte=now)
             .order_by("open_time").values("open_time", "close")[:f.horizon])
         if len(nxt) == f.horizon:
             tgt = nxt[-1]
@@ -129,7 +130,7 @@ def evaluate_pending(now_epoch=None):
                     correct=(f.predicted == actual),
                     baseline_correct=(f.baseline_momentum == actual), net_ret=net)
             counts["evaluated"] += 1
-        elif now > f.base_time + (f.horizon + MAX_EXTRA_STEPS + 1) * step:
+        elif now >= f.base_time + (f.horizon + MAX_STALE_STEPS + 1) * step:
             _result(f, status="void", reason="Not enough later candles were stored.")
             counts["void"] += 1
         else:

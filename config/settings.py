@@ -196,7 +196,7 @@ REST_FRAMEWORK = {
 LIVE_TRADING_ENABLED = os.getenv("LIVE_TRADING_ENABLED", "False") == "True"
 
 FINNHUB_API_KEY = os.getenv("FINNHUB_API_KEY", "")
-FMP_API_KEY = os.getenv("FMP_API_KEY", "")
+FMP_API_KEY = os.getenv("FMP_API_KEY") or os.getenv("FMP", "")
 CALENDAR_PROVIDERS = [p.strip().lower() for p in
                       os.getenv("CALENDAR_PROVIDERS", "finnhub,fmp").split(",") if p.strip()]
 

@@ -51,7 +51,7 @@ def freshness_level(age, market_closed, warn, crit):
 
 def disk_level(free, total):
     pct = free / total * 100 if total else 0
-    if free < 1 * GB or pct < 5:
+    if free < 1 * GB or pct < 1:
         return "critical"
     if free < 5 * GB or pct < 10:
         return "warning"

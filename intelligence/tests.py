@@ -5,10 +5,9 @@ import numpy as np
 import pandas as pd
 from django.test import SimpleTestCase
 
-from config.intelligence.liquidity import equal_levels
+from .liquidity import equal_levels
 from .levels import breakout, fibonacci, sr_zones, swing_points
 from .patterns import detect_patterns
-from config.intelligence.levels import breakout
 from .structure import analyse_structure, consolidation, walk
 from . import indicators as ind
 

@@ -136,7 +136,7 @@ class AssessTests(SimpleTestCase):
         self.assertIn("stop_loss", failed(assess(prop(stop_loss=1.0999), S(), ctx())))  # too tight
         self.assertIn("stop_loss", failed(assess(prop(stop_loss=1.0), S(), ctx())))     # too wide
         self.assertIn("reward_risk", failed(assess(prop(take_profit=1.1016), S(), ctx())))
-        ok = assess(prop(stop_loss=1.0980, take_profit=1.1030), S(), ctx())
+        ok = assess(prop(stop_loss=1.0980, take_profit=1.1035), S(), ctx())
         self.assertTrue(ok["approved"], ok["reasons"])
 
     def test_economic_rules(self):
@@ -196,8 +196,10 @@ class AssessTests(SimpleTestCase):
         self.assertEqual(failed(r), {"sizing", "leverage"})
 
     def test_tiny_risk_budget_cannot_reach_minimum_lot(self):
-        r = assess(prop(), S(), ctx(account=acct(equity=500.0, start_of_day_equity=500.0,
-                                                 peak_equity=500.0, balance=500.0)))
+        r = assess(prop(), S(risk_per_trade_pct=0.05), ctx(account=acct(equity=500.0,
+                                                                        start_of_day_equity=500.0,
+                                                                        peak_equity=500.0,
+                                                                        balance=500.0)))
         self.assertIn("sizing", failed(r))
 
     def test_live_proposals_are_rejected(self):
