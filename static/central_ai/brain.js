@@ -249,8 +249,11 @@
       body: JSON.stringify({ active: activate }),
     });
     if (!res.ok) { alert("Action refused. Owner permission is required."); return; }
+    loadOverview();
+    loadState();
+  });
 
-    async function loadExec() {
+  async function loadExec() {
     let o;
     try { o = await getJSON("/api/exec/overview/"); }
     catch (err) { setPill("exec-pill", "unreachable", "bad"); return; }
@@ -310,9 +313,7 @@
         : ["executed", "closed"].includes(e.kind) ? "st-operational" : "muted", e.detail));
   }
 
-    loadOverview();
-    
-      async function loadRisk() {
+  async function loadRisk() {
     let r;
     try { r = await getJSON("/api/risk/status/"); }
     catch (err) { $("risk-note").textContent = "Risk service unreachable."; return; }
@@ -334,10 +335,6 @@
       v.approved ? "st-operational" : "st-disconnected", v.reasons.join("\n")));
     $("risk-note").textContent = "Paper account only. Hover a verdict for its failing checks.";
   }
-    
-    loadState();
-  });
-
   /* ---------- decisions ---------- */
   async function loadDecisions() {
     const action = $("dec-filter").value;

@@ -552,7 +552,6 @@
   connectWs();
   pollStatus();
   setInterval(pollStatus, 5000);
-})();
   const ticketMsg = (text, bad) => {
     el("ticket-msg").textContent = text;
     el("ticket-msg").className = "note " + (bad ? "st-disconnected" : "st-operational");
@@ -654,3 +653,4 @@
   }
   refreshPositions();
   setInterval(refreshPositions, 3000);
+})();
