@@ -117,7 +117,8 @@ def check_database():
 def check_redis():
     try:
         import redis
-        r = redis.Redis.from_url(settings.REDIS_URL, socket_connect_timeout=2, socket_timeout=2)
+        r = redis.Redis.from_url(settings.REDIS_URL, protocol=2,
+                                 socket_connect_timeout=2, socket_timeout=2)
         start = time.monotonic()
         r.ping()
         ms = round((time.monotonic() - start) * 1000)
