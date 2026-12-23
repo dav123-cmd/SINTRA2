@@ -8,6 +8,7 @@ from django.test import SimpleTestCase
 from .liquidity import equal_levels
 from .levels import breakout, fibonacci, sr_zones, swing_points
 from .patterns import detect_patterns
+
 from .structure import analyse_structure, consolidation, walk
 from . import indicators as ind
 
@@ -222,7 +223,8 @@ class LiquidityTests(SimpleTestCase):
                          ("bullish", 1.0995, 1.1008))
         rows.append((1.1035, 1.1036, 1.1000, 1.1010))  # trades back into the block
         df2 = ohlc(rows)
-        self.assertEqual(order_blocks(df2, displacements(df2, pd.Series([0.001] * len(df2)))), [])
+        after = order_blocks(df2, displacements(df2, pd.Series([0.001] * len(df2))))
+        self.assertNotIn("bullish", [o["kind"] for o in after])  # the big down candle makes a new bearish one
 
 from .mtf import TF_ORDER, combine
 

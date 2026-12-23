@@ -22,8 +22,8 @@ def _model_summary(mv, symbol):
         "model": f"{mv.name} v{mv.version}", "model_id": mv.pk,
         "algorithm": mv.algorithm, "stage": mv.stage, "forecasts": total,
         "by_mode": {m: fs.filter(mode=m).count() for m in ("production", "research")},
-        "evaluated": len(ev), "void": sum(r.status == "void" for r in results),
-        "pending": fs.filter(result__isnull=True).count(), "min_for_verdict": MIN_LIVE_EVAL,
+        "evaluated": len(ev), "void": len(results) - len(ev),
+        "pending": total - len(results), "min_for_verdict": MIN_LIVE_EVAL,
         "enough_evidence": len(ev) >= MIN_LIVE_EVAL,
     }
     if not ev:

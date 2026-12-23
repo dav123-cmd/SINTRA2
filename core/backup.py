@@ -175,10 +175,6 @@ def backup_files(now=None):
 def prune_backups(keep):
     """Keep the newest verified backups of each kind. The newest one is never removed."""
     removed = 0
-    keep = int(keep or 0)
-    if keep == 0:
-        return 0
-    keep = max(keep, 1)
     for kind in ("db", "files"):
         verified = list(BackupRecord.objects.filter(kind=kind, status="verified").order_by("-id"))
         for rec in verified[max(keep, 1):]:

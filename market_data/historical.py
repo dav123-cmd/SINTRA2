@@ -128,7 +128,7 @@ def overlap_stats(file_close, stored_close, shift_hours=0):
     for t, c in file_close.items():
         s = stored_close.get(t + shift_hours * 3600)
         if s is not None:
-            diffs.append(abs(float(c) - float(s)) / PIP)
+            diffs.append(abs(c - s) / PIP)
     if len(diffs) < MIN_OVERLAP_HOURS:
         return None
     a = np.array(diffs)

@@ -196,10 +196,8 @@ class AssessTests(SimpleTestCase):
         self.assertEqual(failed(r), {"sizing", "leverage"})
 
     def test_tiny_risk_budget_cannot_reach_minimum_lot(self):
-        r = assess(prop(), S(risk_per_trade_pct=0.05), ctx(account=acct(equity=500.0,
-                                                                        start_of_day_equity=500.0,
-                                                                        peak_equity=500.0,
-                                                                        balance=500.0)))
+        r = assess(prop(), S(), ctx(account=acct(equity=200.0, start_of_day_equity=200.0,
+                                                 peak_equity=200.0, balance=200.0)))
         self.assertIn("sizing", failed(r))
 
     def test_live_proposals_are_rejected(self):

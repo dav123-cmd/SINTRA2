@@ -135,7 +135,5 @@ def full_snapshot(df):
     base["structure"]["market_structure"] = analyse_structure(
         df, base["indicators"]["atr_14"], base["indicators"]["adx_14"]
     )
-    base["structure"]["liquidity"] = analyse_liquidity(
-        df, swings, ind.atr(df)
-    )
+    base["structure"]["liquidity"] = analyse_liquidity(df, swings, ind.atr(df))
     return base

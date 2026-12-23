@@ -419,6 +419,10 @@ def add_after(base, pairs):
 
 
 class EvaluationTests(ForecastBase):
+    def setUp(self):
+        super().setUp()
+        Candle.objects.all().delete()  # each test stores its own later candles
+
     def test_correct_forecast_is_matched_with_real_candles(self):
         f = manual_forecast(self.mv, 1_000_000, predicted=1, momentum=0)
         add_after(1_000_000, [(1, 1.1002), (2, 1.1003), (3, 1.1001), (4, 1.1005)])

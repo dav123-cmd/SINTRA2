@@ -139,7 +139,7 @@ class DatabaseBackupTests(BackupBase):
         self.assertEqual([status[r.pk] for r in recs], ["pruned", "pruned", "verified", "verified"])
         self.assertFalse(Path(recs[0].path).exists())
         self.assertTrue(Path(recs[3].path).exists())
-        self.assertEqual(bk.prune_backups(0), 0)  # keep=0 is treated as keep 1, never delete the last
+        self.assertEqual(bk.prune_backups(0), 1)  # keep=0 is treated as keep 1, never delete the last
 
     def test_password_goes_in_the_environment_never_the_command_line(self):
         pw = str(bk.db_conf().get("PASSWORD") or "")

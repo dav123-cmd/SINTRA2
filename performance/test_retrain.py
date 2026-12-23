@@ -40,8 +40,7 @@ def planted(n=1000, seed=0):
 
 def direction_bundle(ds, idx, labels=None, algorithm="gradient_boosting"):
     X = ds[FEATURE_COLUMNS].to_numpy(dtype=float)
-    y = ds["label_dir"].to_numpy().astype(int) if labels is None else labels
-    y = np.asarray(y)[idx]
+    y = ds["label_dir"].to_numpy().astype(int)[idx] if labels is None else labels
     model = make_models(7)[algorithm]
     model.fit(X[idx], y)
     return {"model": model, "features": FEATURE_COLUMNS,
